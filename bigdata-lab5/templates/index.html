@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>基于Spark的电影数据分析与推荐系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/echarts.min.js"></script>
+</head>
+<body>
+<div class="header">
+  <h1>基于 Spark 的电影评分数据分析与个性化推荐系统</h1>
+  <p>PySpark 分布式离线分析 · ALS 协同过滤推荐 · 正则化超参数寻优 · Flask + ECharts 可视化看板</p>
+</div>
+<div class="nav">
+  <button class="active" onclick="switchTab('overview', this)">数据概览</button>
+  <button onclick="switchTab('rank', this)">高分电影榜</button>
+  <button onclick="switchTab('rec', this)">个性化推荐</button>
+  <button onclick="switchTab('opt', this)">算法调优对比</button>
+</div>
+<div class="container">
+
+  <!-- 数据概览 -->
+  <div id="tab-overview" class="tab active">
+    <div class="kpis" id="overview-kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>用户评分分值分布</h3><div id="chart-rating" class="chart"></div></div>
+      <div class="card"><h3>24小时评分时间集中度</h3><div id="chart-hour" class="chart"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>各电影题材评分热度与口碑</h3><div id="chart-genre" class="chart"></div></div>
+      <div class="card"><h3>评分人数最多的热门电影 Top10</h3><div id="chart-pop" class="chart"></div></div>
+    </div>
+  </div>
+
+  <!-- 高分榜 -->
+  <div id="tab-rank" class="tab">
+    <div class="card">
+      <h3>贝叶斯加权高分电影排行榜（抑制低评分人数的小众高分偏置）</h3>
+      <div class="toolbar">
+        <input type="text" id="rank-search" placeholder="输入片名或题材关键字过滤..." oninput="renderRankTable()" style="width:280px">
+        <span class="note" style="margin:0">综合公式：WR = (v/(v+m))·R + (m/(v+m))·C</span>
+      </div>
+      <div id="rank-bar" style="width:100%;height:280px;margin-bottom:14px"></div>
+      <table>
+        <thead><tr><th>排名</th><th>电影名称</th><th>题材</th><th>评分人数</th><th>平均评分</th><th>贝叶斯综合分</th></tr></thead>
+        <tbody id="rank-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 个性推荐 -->
+  <div id="tab-rec" class="tab">
+    <div class="card">
+      <h3>ALS 个性化 Top-N 电影推荐</h3>
+      <div class="toolbar">
+        <label>用户 ID（1~1000）：</label>
+        <input type="number" id="user-input" value="1" min="1" style="width:120px">
+        <label>推荐数量 K：</label>
+        <select id="topn-select"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+        <button class="btn" onclick="loadRec()">生成推荐</button>
+        <button class="btn secondary" onclick="document.getElementById('user-input').value=9999;loadRec()">模拟新用户冷启动</button>
+      </div>
+      <div id="cold-banner" class="notice" style="display:none"></div>
+      <div class="profile-box" id="user-profile"></div>
+      <table>
+        <thead><tr><th>推荐序号</th><th>电影名称</th><th>题材标签</th><th>预测评分（冷启动为综合分）</th></tr></thead>
+        <tbody id="rec-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 算法调优 -->
+  <div id="tab-opt" class="tab">
+    <div class="kpis" id="opt-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="card" style="margin-bottom:18px"><h3>不同正则化参数下的验证集 RMSE 与训练耗时对比</h3><div id="chart-tune" class="chart"></div></div>
+    <div class="card">
+      <h3>ALS 超参数寻优实验结果</h3>
+      <table>
+        <thead><tr><th>实验方案</th><th>隐向量维度 rank</th><th>正则系数 regParam</th><th>迭代次数 maxIter</th><th>验证集 RMSE</th><th>单次耗时(s)</th><th>备注</th></tr></thead>
+        <tbody id="tune-tbody"></tbody>
+      </table>
+      <div class="note">
+        <b>核心优化说明：</b><br>
+        1. 正则化超参数寻优：初始 regParam=0.01 时正则约束过弱，模型在训练集上过拟合，验证集 RMSE 偏高；增大 regParam 至 0.15 并配合 rank=8、maxIter=12 后，RMSE 显著下降；继续增大至 0.4 则因欠拟合导致 RMSE 回升。<br>
+        2. 业务层过滤与冷启动兜底：Spark MLlib ALS 推荐列表自动排除用户已评分影片；对无历史行为的新用户自动回退到贝叶斯加权高分热门榜。<br>
+        3. 冷启动处理与异常剔除：训练时开启 coldStartStrategy="drop"，避免未知用户或未知物品预测产生 NaN 污染评估指标。
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+let overviewData = null, tuneData = null;
+const charts = {};
+function getChart(id) {
+  if (!charts[id]) charts[id] = echarts.init(document.getElementById(id));
+  return charts[id];
+}
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(() => { Object.values(charts).forEach(c => c.resize()); }, 50);
+}
+function genreTags(g) { return (g || '').split('|').map(x => `<span class="tag">${x}</span>`).join(''); }
+
+fetch('/api/overview').then(r => r.json()).then(d => {
+  overviewData = d;
+  const s = d.summary;
+  const kpis = [
+    ['评分记录总数', s.total_ratings.toLocaleString()],
+    ['覆盖用户数', s.user_count.toLocaleString()],
+    ['覆盖电影数', s.movie_count],
+    ['整体平均评分', s.avg_rating],
+    ['评分高峰时段', s.peak_hour + ':00'],
+    ['最优模型 RMSE', s.best_rmse]
+  ];
+  document.getElementById('overview-kpis').innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div></div>`).join('');
+
+  getChart('chart-rating').setOption({
+    tooltip: {trigger: 'axis'}, grid: {left: 50, right: 30, top: 40, bottom: 40},
+    xAxis: {type: 'category', data: d.rating_dist.map(x => x.rating + '分')},
+    yAxis: {type: 'value', name: '次数'},
+    series: [{type: 'bar', data: d.rating_dist.map(x => x.count), itemStyle: {color: '#2563eb'}, label: {show: true, position: 'top'}}]
+  });
+  getChart('chart-hour').setOption({
+    tooltip: {trigger: 'axis'}, grid: {left: 55, right: 30, top: 40, bottom: 40},
+    xAxis: {type: 'category', data: d.hour_stats.map(x => x.hour + '时')},
+    yAxis: {type: 'value', name: '评分次数'},
+    series: [{type: 'line', smooth: true, data: d.hour_stats.map(x => x.count), areaStyle: {color: 'rgba(37,99,235,0.15)'}, itemStyle: {color: '#2563eb'}}]
+  });
+  getChart('chart-genre').setOption({
+    tooltip: {trigger: 'axis'}, legend: {data: ['评分次数', '平均评分'], top: 0}, grid: {left: 55, right: 55, top: 45, bottom: 40},
+    xAxis: {type: 'category', data: d.genre_stats.map(x => x.genre)},
+    yAxis: [{type: 'value', name: '次数'}, {type: 'value', name: '均分', min: 2.5, max: 4}],
+    series: [
+      {name: '评分次数', type: 'bar', data: d.genre_stats.map(x => x.count), itemStyle: {color: '#60a5fa'}},
+      {name: '平均评分', type: 'line', yAxisIndex: 1, data: d.genre_stats.map(x => x.avg_rating), itemStyle: {color: '#f59e0b'}}
+    ]
+  });
+  const pops = d.top_popular.slice(0, 10).slice().reverse();
+  getChart('chart-pop').setOption({
+    tooltip: {trigger: 'axis'}, grid: {left: 120, right: 40, top: 20, bottom: 30},
+    xAxis: {type: 'value'}, yAxis: {type: 'category', data: pops.map(x => x.title)},
+    series: [{type: 'bar', data: pops.map(x => x.count), itemStyle: {color: '#3b82f6'}, label: {show: true, position: 'right'}}]
+  });
+
+  const top10 = d.top_movies.slice(0, 10).slice().reverse();
+  getChart('rank-bar').setOption({
+    tooltip: {trigger: 'axis'}, grid: {left: 140, right: 50, top: 20, bottom: 30},
+    xAxis: {type: 'value', min: 3.25, max: 3.45}, yAxis: {type: 'category', data: top10.map(x => x.title)},
+    series: [{type: 'bar', data: top10.map(x => x.score), itemStyle: {color: '#10b981'}, label: {show: true, position: 'right'}}]
+  });
+  renderRankTable();
+});
+
+function renderRankTable() {
+  if (!overviewData) return;
+  const kw = document.getElementById('rank-search').value.trim();
+  const rows = overviewData.top_movies.filter(m => m.title.includes(kw) || m.genres.includes(kw)).slice(0, 30);
+  document.getElementById('rank-tbody').innerHTML = rows.map((m, i) =>
+    `<tr><td>${i + 1}</td><td><b>${m.title}</b></td><td>${genreTags(m.genres)}</td><td>${m.count}</td><td>${m.avg_rating}</td><td><b style="color:#059669">${m.score}</b></td></tr>`).join('');
+}
+
+fetch('/api/tuning').then(r => r.json()).then(t => {
+  tuneData = t;
+  const base = t.results[0], best = t.results[t.best_index];
+  document.getElementById('opt-kpis').innerHTML = [
+    ['初始参数 RMSE', base.rmse],
+    ['最优参数 RMSE', best.rmse],
+    ['RMSE 相对下降', t.improvement_pct + '%'],
+    ['推荐目录覆盖率', t.best_coverage + '%']
+  ].map(k => `<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div></div>`).join('');
+
+  getChart('chart-tune').setOption({
+    tooltip: {trigger: 'axis'}, legend: {data: ['验证集RMSE', '训练耗时(s)'], top: 0},
+    grid: {left: 60, right: 60, top: 45, bottom: 65},
+    xAxis: {type: 'category', data: t.results.map(x => x.name), axisLabel: {interval: 0, rotate: 15}},
+    yAxis: [{type: 'value', name: 'RMSE', min: 1.0, max: 1.25}, {type: 'value', name: '秒', min: 0, max: 12}],
+    series: [
+      {name: '验证集RMSE', type: 'bar', data: t.results.map(x => x.rmse), itemStyle: {color: '#2563eb'}, label: {show: true, position: 'top'}},
+      {name: '训练耗时(s)', type: 'line', yAxisIndex: 1, data: t.results.map(x => x.time_sec), itemStyle: {color: '#f59e0b'}}
+    ]
+  });
+  document.getElementById('tune-tbody').innerHTML = t.results.map(r =>
+    `<tr><td>${r.name}</td><td>${r.rank}</td><td>${r.regParam}</td><td>${r.maxIter}</td><td><b>${r.rmse}</b></td><td>${r.time_sec}</td><td>${r.index === t.best_index ? '<span class="badge-best">最优模型</span>' : ''}</td></tr>`).join('');
+});
+
+function loadRec() {
+  const uid = document.getElementById('user-input').value || '1';
+  const topn = document.getElementById('topn-select').value;
+  fetch(`/api/recs?user_id=${uid}&topn=${topn}`).then(r => r.json()).then(d => {
+    const banner = document.getElementById('cold-banner');
+    if (d.is_cold_start) {
+      banner.style.display = 'block';
+      banner.textContent = `用户 ${d.user_id} 无历史评分记录，触发冷启动兜底策略：返回贝叶斯加权高分热门榜。`;
+    } else {
+      banner.style.display = 'none';
+    }
+    const p = d.profile;
+    document.getElementById('user-profile').innerHTML = d.is_cold_start
+      ? '新用户画像为空，基于群体偏好进行初始推荐。'
+      : `<b>用户 ${d.user_id} 画像</b>　累计评分：<b>${p.count}</b> 次　历史均分：<b>${p.avg_rating}</b> 分　偏好题材：${(p.top_genres || []).map(g => `<span class="tag">${g}</span>`).join('')}<br>高分历史记录：${(p.history || []).map(h => `${h.title}(${h.rating}分)`).join('、')}`;
+    document.getElementById('rec-tbody').innerHTML = d.recommendations.map((m, i) =>
+      `<tr><td>${i + 1}</td><td><b>${m.title}</b></td><td>${genreTags(m.genres)}</td>
+       <td><span class="bar-wrap"><span class="bar-fill" style="width:${(m.pred_score / 5 * 100)}%"></span></span><b>${m.pred_score}</b></td></tr>`).join('');
+  });
+}
+loadRec();
+</script>
+</body>
+</html>

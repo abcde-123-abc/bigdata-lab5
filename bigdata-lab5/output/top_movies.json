@@ -1,0 +1,482 @@
+[
+  {
+    "movie_id": 84,
+    "title": "云端航线 2",
+    "genres": "爱情|奇幻|喜剧",
+    "count": 250,
+    "avg_rating": 3.444,
+    "score": 3.403
+  },
+  {
+    "movie_id": 491,
+    "title": "暗流棋局",
+    "genres": "喜剧|纪录|爱情",
+    "count": 145,
+    "avg_rating": 3.455,
+    "score": 3.39
+  },
+  {
+    "movie_id": 26,
+    "title": "远行救赎 2",
+    "genres": "纪录|动画|恐怖",
+    "count": 401,
+    "avg_rating": 3.404,
+    "score": 3.381
+  },
+  {
+    "movie_id": 78,
+    "title": "荒野海岸",
+    "genres": "奇幻|纪录",
+    "count": 229,
+    "avg_rating": 3.419,
+    "score": 3.38
+  },
+  {
+    "movie_id": 80,
+    "title": "午夜钟声",
+    "genres": "纪录|爱情|喜剧",
+    "count": 313,
+    "avg_rating": 3.393,
+    "score": 3.366
+  },
+  {
+    "movie_id": 454,
+    "title": "云端计划",
+    "genres": "喜剧|剧情|悬疑",
+    "count": 156,
+    "avg_rating": 3.417,
+    "score": 3.364
+  },
+  {
+    "movie_id": 279,
+    "title": "破晓之门 2",
+    "genres": "悬疑|喜剧|纪录",
+    "count": 200,
+    "avg_rating": 3.405,
+    "score": 3.364
+  },
+  {
+    "movie_id": 147,
+    "title": "逆光列车 2",
+    "genres": "科幻|奇幻|动画",
+    "count": 282,
+    "avg_rating": 3.39,
+    "score": 3.361
+  },
+  {
+    "movie_id": 191,
+    "title": "猎鹰钟声 2",
+    "genres": "剧情|纪录|喜剧",
+    "count": 155,
+    "avg_rating": 3.413,
+    "score": 3.361
+  },
+  {
+    "movie_id": 361,
+    "title": "霓虹航线 2",
+    "genres": "动画|纪录|动作",
+    "count": 130,
+    "avg_rating": 3.415,
+    "score": 3.355
+  },
+  {
+    "movie_id": 418,
+    "title": "追光传说",
+    "genres": "剧情",
+    "count": 105,
+    "avg_rating": 3.429,
+    "score": 3.355
+  },
+  {
+    "movie_id": 409,
+    "title": "冰封列车",
+    "genres": "恐怖|科幻|爱情",
+    "count": 204,
+    "avg_rating": 3.392,
+    "score": 3.354
+  },
+  {
+    "movie_id": 565,
+    "title": "远行边境",
+    "genres": "动作",
+    "count": 97,
+    "avg_rating": 3.433,
+    "score": 3.354
+  },
+  {
+    "movie_id": 413,
+    "title": "风暴传说",
+    "genres": "动画|动作",
+    "count": 121,
+    "avg_rating": 3.413,
+    "score": 3.351
+  },
+  {
+    "movie_id": 438,
+    "title": "猎鹰旅人",
+    "genres": "悬疑|奇幻|爱情",
+    "count": 147,
+    "avg_rating": 3.401,
+    "score": 3.35
+  },
+  {
+    "movie_id": 444,
+    "title": "无尽钟声 2",
+    "genres": "动作|奇幻",
+    "count": 111,
+    "avg_rating": 3.414,
+    "score": 3.348
+  },
+  {
+    "movie_id": 504,
+    "title": "远行恋人",
+    "genres": "悬疑|动作|剧情",
+    "count": 121,
+    "avg_rating": 3.405,
+    "score": 3.345
+  },
+  {
+    "movie_id": 62,
+    "title": "破晓密码 2",
+    "genres": "纪录|爱情",
+    "count": 214,
+    "avg_rating": 3.379,
+    "score": 3.345
+  },
+  {
+    "movie_id": 344,
+    "title": "无尽旅人",
+    "genres": "科幻|悬疑",
+    "count": 160,
+    "avg_rating": 3.388,
+    "score": 3.343
+  },
+  {
+    "movie_id": 527,
+    "title": "冰封救赎",
+    "genres": "悬疑",
+    "count": 79,
+    "avg_rating": 3.43,
+    "score": 3.341
+  },
+  {
+    "movie_id": 124,
+    "title": "云端航线",
+    "genres": "奇幻|剧情",
+    "count": 203,
+    "avg_rating": 3.374,
+    "score": 3.34
+  },
+  {
+    "movie_id": 393,
+    "title": "星际传说 2",
+    "genres": "剧情|悬疑|奇幻",
+    "count": 159,
+    "avg_rating": 3.384,
+    "score": 3.34
+  },
+  {
+    "movie_id": 308,
+    "title": "幻影旅人 2",
+    "genres": "纪录|悬疑",
+    "count": 157,
+    "avg_rating": 3.382,
+    "score": 3.338
+  },
+  {
+    "movie_id": 56,
+    "title": "炽热轨迹",
+    "genres": "悬疑|动画|纪录",
+    "count": 392,
+    "avg_rating": 3.355,
+    "score": 3.337
+  },
+  {
+    "movie_id": 109,
+    "title": "云端森林",
+    "genres": "悬疑|动画|纪录",
+    "count": 339,
+    "avg_rating": 3.357,
+    "score": 3.337
+  },
+  {
+    "movie_id": 352,
+    "title": "云端棋局",
+    "genres": "爱情|恐怖|喜剧",
+    "count": 173,
+    "avg_rating": 3.376,
+    "score": 3.336
+  },
+  {
+    "movie_id": 281,
+    "title": "午夜边境",
+    "genres": "纪录|剧情",
+    "count": 129,
+    "avg_rating": 3.388,
+    "score": 3.335
+  },
+  {
+    "movie_id": 52,
+    "title": "星际房间",
+    "genres": "悬疑|奇幻|动作",
+    "count": 366,
+    "avg_rating": 3.352,
+    "score": 3.334
+  },
+  {
+    "movie_id": 364,
+    "title": "午夜档案",
+    "genres": "奇幻|恐怖|动画",
+    "count": 179,
+    "avg_rating": 3.369,
+    "score": 3.332
+  },
+  {
+    "movie_id": 138,
+    "title": "远行计划 2",
+    "genres": "恐怖|爱情",
+    "count": 173,
+    "avg_rating": 3.37,
+    "score": 3.332
+  },
+  {
+    "movie_id": 380,
+    "title": "午夜森林",
+    "genres": "剧情|动作|爱情",
+    "count": 151,
+    "avg_rating": 3.371,
+    "score": 3.328
+  },
+  {
+    "movie_id": 158,
+    "title": "星际边境",
+    "genres": "恐怖|剧情|动作",
+    "count": 209,
+    "avg_rating": 3.359,
+    "score": 3.328
+  },
+  {
+    "movie_id": 349,
+    "title": "极速钟声",
+    "genres": "奇幻|恐怖",
+    "count": 146,
+    "avg_rating": 3.37,
+    "score": 3.326
+  },
+  {
+    "movie_id": 108,
+    "title": "星际传说",
+    "genres": "喜剧|动作",
+    "count": 272,
+    "avg_rating": 3.349,
+    "score": 3.326
+  },
+  {
+    "movie_id": 377,
+    "title": "远行传说 2",
+    "genres": "悬疑|喜剧",
+    "count": 180,
+    "avg_rating": 3.361,
+    "score": 3.326
+  },
+  {
+    "movie_id": 97,
+    "title": "炽热档案",
+    "genres": "剧情|恐怖",
+    "count": 257,
+    "avg_rating": 3.35,
+    "score": 3.326
+  },
+  {
+    "movie_id": 538,
+    "title": "破晓之城",
+    "genres": "悬疑",
+    "count": 101,
+    "avg_rating": 3.386,
+    "score": 3.324
+  },
+  {
+    "movie_id": 218,
+    "title": "午夜棋局",
+    "genres": "奇幻|爱情|剧情",
+    "count": 231,
+    "avg_rating": 3.351,
+    "score": 3.324
+  },
+  {
+    "movie_id": 474,
+    "title": "迷雾传说",
+    "genres": "科幻|奇幻",
+    "count": 117,
+    "avg_rating": 3.376,
+    "score": 3.323
+  },
+  {
+    "movie_id": 335,
+    "title": "霓虹海岸",
+    "genres": "剧情|悬疑",
+    "count": 179,
+    "avg_rating": 3.358,
+    "score": 3.323
+  },
+  {
+    "movie_id": 410,
+    "title": "迷雾轨迹",
+    "genres": "纪录|奇幻",
+    "count": 108,
+    "avg_rating": 3.38,
+    "score": 3.323
+  },
+  {
+    "movie_id": 452,
+    "title": "暗流轨迹",
+    "genres": "恐怖|喜剧",
+    "count": 164,
+    "avg_rating": 3.36,
+    "score": 3.322
+  },
+  {
+    "movie_id": 268,
+    "title": "幻影救赎",
+    "genres": "喜剧|剧情|爱情",
+    "count": 218,
+    "avg_rating": 3.349,
+    "score": 3.321
+  },
+  {
+    "movie_id": 32,
+    "title": "午夜列车",
+    "genres": "悬疑|恐怖",
+    "count": 349,
+    "avg_rating": 3.338,
+    "score": 3.321
+  },
+  {
+    "movie_id": 220,
+    "title": "荒野救赎",
+    "genres": "爱情|喜剧|悬疑",
+    "count": 210,
+    "avg_rating": 3.348,
+    "score": 3.319
+  },
+  {
+    "movie_id": 33,
+    "title": "逆光救赎",
+    "genres": "纪录|悬疑",
+    "count": 420,
+    "avg_rating": 3.333,
+    "score": 3.319
+  },
+  {
+    "movie_id": 159,
+    "title": "追光边境 2",
+    "genres": "动画|科幻",
+    "count": 201,
+    "avg_rating": 3.348,
+    "score": 3.319
+  },
+  {
+    "movie_id": 334,
+    "title": "冰封之城 2",
+    "genres": "悬疑|科幻",
+    "count": 129,
+    "avg_rating": 3.364,
+    "score": 3.318
+  },
+  {
+    "movie_id": 516,
+    "title": "迷雾传说 2",
+    "genres": "动作",
+    "count": 104,
+    "avg_rating": 3.375,
+    "score": 3.318
+  },
+  {
+    "movie_id": 557,
+    "title": "荒野计划",
+    "genres": "动画|奇幻|科幻",
+    "count": 161,
+    "avg_rating": 3.354,
+    "score": 3.317
+  },
+  {
+    "movie_id": 154,
+    "title": "霓虹边境 2",
+    "genres": "剧情|动画",
+    "count": 212,
+    "avg_rating": 3.344,
+    "score": 3.317
+  },
+  {
+    "movie_id": 306,
+    "title": "破晓边境",
+    "genres": "喜剧|动画",
+    "count": 149,
+    "avg_rating": 3.356,
+    "score": 3.317
+  },
+  {
+    "movie_id": 167,
+    "title": "极速钟声 2",
+    "genres": "科幻|动作",
+    "count": 181,
+    "avg_rating": 3.348,
+    "score": 3.316
+  },
+  {
+    "movie_id": 115,
+    "title": "星际档案",
+    "genres": "喜剧|动作",
+    "count": 245,
+    "avg_rating": 3.335,
+    "score": 3.312
+  },
+  {
+    "movie_id": 424,
+    "title": "冰封之城",
+    "genres": "动作|喜剧",
+    "count": 101,
+    "avg_rating": 3.366,
+    "score": 3.311
+  },
+  {
+    "movie_id": 318,
+    "title": "炽热航线",
+    "genres": "奇幻|恐怖|剧情",
+    "count": 146,
+    "avg_rating": 3.349,
+    "score": 3.311
+  },
+  {
+    "movie_id": 561,
+    "title": "逆光计划",
+    "genres": "喜剧",
+    "count": 85,
+    "avg_rating": 3.376,
+    "score": 3.311
+  },
+  {
+    "movie_id": 461,
+    "title": "无尽海岸",
+    "genres": "动画|纪录",
+    "count": 140,
+    "avg_rating": 3.343,
+    "score": 3.305
+  },
+  {
+    "movie_id": 328,
+    "title": "云端森林 2",
+    "genres": "爱情|纪录|科幻",
+    "count": 173,
+    "avg_rating": 3.335,
+    "score": 3.305
+  },
+  {
+    "movie_id": 415,
+    "title": "霓虹森林",
+    "genres": "喜剧|动作",
+    "count": 160,
+    "avg_rating": 3.337,
+    "score": 3.305
+  }
+]

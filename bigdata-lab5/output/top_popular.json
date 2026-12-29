@@ -1,0 +1,107 @@
+[
+  {
+    "movie_id": 1,
+    "title": "暗流回响 2",
+    "genres": "恐怖|纪录",
+    "count": 783,
+    "avg_rating": 3.146
+  },
+  {
+    "movie_id": 2,
+    "title": "远行轨迹 2",
+    "genres": "奇幻|恐怖",
+    "count": 767,
+    "avg_rating": 3.146
+  },
+  {
+    "movie_id": 3,
+    "title": "云端恋人 2",
+    "genres": "喜剧|奇幻",
+    "count": 663,
+    "avg_rating": 3.158
+  },
+  {
+    "movie_id": 12,
+    "title": "迷雾棋局",
+    "genres": "动画|恐怖",
+    "count": 559,
+    "avg_rating": 3.208
+  },
+  {
+    "movie_id": 15,
+    "title": "霓虹计划",
+    "genres": "喜剧|恐怖",
+    "count": 553,
+    "avg_rating": 3.195
+  },
+  {
+    "movie_id": 10,
+    "title": "破晓恋人",
+    "genres": "动画|科幻",
+    "count": 533,
+    "avg_rating": 3.165
+  },
+  {
+    "movie_id": 13,
+    "title": "迷雾房间 2",
+    "genres": "奇幻|爱情",
+    "count": 516,
+    "avg_rating": 3.186
+  },
+  {
+    "movie_id": 4,
+    "title": "逆光传说 2",
+    "genres": "悬疑",
+    "count": 510,
+    "avg_rating": 2.976
+  },
+  {
+    "movie_id": 21,
+    "title": "霓虹之城 2",
+    "genres": "科幻|爱情",
+    "count": 504,
+    "avg_rating": 3.226
+  },
+  {
+    "movie_id": 5,
+    "title": "追光棋局",
+    "genres": "奇幻",
+    "count": 500,
+    "avg_rating": 3.064
+  },
+  {
+    "movie_id": 18,
+    "title": "暗流航线",
+    "genres": "剧情|动画",
+    "count": 492,
+    "avg_rating": 3.193
+  },
+  {
+    "movie_id": 6,
+    "title": "迷雾轨迹 2",
+    "genres": "剧情",
+    "count": 480,
+    "avg_rating": 2.987
+  },
+  {
+    "movie_id": 20,
+    "title": "深蓝边境",
+    "genres": "剧情|爱情",
+    "count": 469,
+    "avg_rating": 3.186
+  },
+  {
+    "movie_id": 23,
+    "title": "迷雾密码",
+    "genres": "爱情|奇幻",
+    "count": 451,
+    "avg_rating": 3.195
+  },
+  {
+    "movie_id": 17,
+    "title": "远行旅人 2",
+    "genres": "科幻|悬疑",
+    "count": 446,
+    "avg_rating": 3.209
+  }
+]

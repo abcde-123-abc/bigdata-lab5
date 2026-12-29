@@ -1,0 +1,27 @@
+[
+  {
+    "rating": 1,
+    "count": 5193,
+    "pct": 5.19
+  },
+  {
+    "rating": 2,
+    "count": 18700,
+    "pct": 18.7
+  },
+  {
+    "rating": 3,
+    "count": 37359,
+    "pct": 37.36
+  },
+  {
+    "rating": 4,
+    "count": 28443,
+    "pct": 28.44
+  },
+  {
+    "rating": 5,
+    "count": 10305,
+    "pct": 10.3
+  }
+]

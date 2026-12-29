@@ -1,0 +1,52 @@
+[
+  {
+    "genre": "喜剧",
+    "count": 19243,
+    "avg_rating": 3.217
+  },
+  {
+    "genre": "奇幻",
+    "count": 19101,
+    "avg_rating": 3.213
+  },
+  {
+    "genre": "动作",
+    "count": 18180,
+    "avg_rating": 3.22
+  },
+  {
+    "genre": "爱情",
+    "count": 17538,
+    "avg_rating": 3.237
+  },
+  {
+    "genre": "动画",
+    "count": 17210,
+    "avg_rating": 3.23
+  },
+  {
+    "genre": "纪录",
+    "count": 16815,
+    "avg_rating": 3.235
+  },
+  {
+    "genre": "剧情",
+    "count": 16614,
+    "avg_rating": 3.209
+  },
+  {
+    "genre": "恐怖",
+    "count": 16217,
+    "avg_rating": 3.22
+  },
+  {
+    "genre": "悬疑",
+    "count": 15921,
+    "avg_rating": 3.213
+  },
+  {
+    "genre": "科幻",
+    "count": 14738,
+    "avg_rating": 3.218
+  }
+]

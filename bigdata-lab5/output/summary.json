@@ -1,0 +1,14 @@
+{
+  "total_ratings": 100000,
+  "user_count": 1000,
+  "movie_count": 600,
+  "avg_rating": 3.1997,
+  "genre_count": 10,
+  "peak_hour": 20,
+  "best_name": "调参方案C(最优)",
+  "best_rmse": 1.0527,
+  "baseline_rmse": 1.2106,
+  "rmse_improvement": 13.04,
+  "best_coverage": 36.67,
+  "total_time_sec": 51.23
+}
